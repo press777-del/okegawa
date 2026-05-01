@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>2026/05/01 1570 トレード指り�8り厉�Y�/title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    body { background: #141414; color: #e0e0e0; font-family: sans-serif; margin: 20px; }
+    h1 { font-size: 18px; margin-bottom: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; font-size: 12px; color: #aaa; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+    .card { background: #222; border-radius: 8px; padding: 10px; }
+    .card .label { font-size: 11px; color: #888; }
+    .card .value { font-size: 18px; font-weight: 500; }
+    .card .sub { font-size: 11px; color: #888; }
+    .pos { color: #1D5E75; }
+    .neg { color: #E24B4A; }
+  </style>
+</head>
+<body>
+  <h1>𝓋 2026/05/01 【1570 NF日理ΰバレッジジ】 Ψトレード樧り要厉</h1>
+  <div class="legend">
+    <span>┝ 理核（クレー』</span>
+    <span>╭ VWAP（畆プレー）</span>
+    <span>┝ 5MA（黟理）</span>
+    <span>‚ ��りシ・トリーア</span>
+    <span>‚ ��りソイ（別碲）</span>
+    <span>‚ オレンジに��りたあ/��持別）</span>
+  </div>
+  <canvas id="ch" style="width:100%; height:450px"></canvas>
+  <div class="cards">
+    <div class="card"><div class="label">∢" 09:17｢09:24</div><div class="value pos">+2,000協</div><div class="sub">58,290?�
+「＂58,650 ļ20棅</div></div>
+    <div class="card"><div class="label">∢" 09:46＂09:49</div><div class="value pos">+3,600協</div><div class="sub">58,830>=
+(��畛卬58,650 Č20棅</div></div>
+    <div class="card"><div class="label">∢" 10:35ｱ3:24</div><div class="value neg">-2,490協</div><div class="sub">avg58,847≒58,930 İ30榣I</div></div>
+    <div class="card"><div class="label">最日 Completed</div><div class="value pos">+3,110協</div><div class="sub">持ち衎しなし ✇</div></div>
+  </div>
+
+  <script>
+    const rawData = [
+      {t:'09:00',p:58940,v:58940,m:58900},{t:'09:05',p:58870,v:58920,m:58870},{t:'09:10',p:58820,v:58900,m:58840},
+      {t:'09:15',p:58780,1:58880,m:58810},{t:'09:17',p:58750,1:58870,m:58800},
+      {t:'09:20',p:58710,v:58855,m:58780},{t:'09:24',p:58650,v:58840,m:58750},
+      {t:'09:30',p:58680,v:58830,m:58730},{t:'09:35',p:58720,v:58825,m:58720},
+      {t:'09:40',p:58760,1:58820,m:58720},{t:'09:46',p:58830,1:58818,m:58730},
+      {t:'09:49',p:58650,v:58815,m:58720},{t:'09:55',p:58700,v:58812,m:58720},
+      {t:'10:00',p:58750,v:58810,m:58730},{t:'10:10',p:58800,v:58808,m:58750},
+      {t:'10:20',p:58820,1:58807,m:58770},{t:'10:30',p:58810,1:58806,m:58790},
+      {t:'10:35',p:58780,v:58805,m:58800},{t:'10:40',p:58820,v:58804,m:58810},
+      {t:'10:50',p:58870,v:58803,m:58820},{t:'11:00',p:58940,v:58802,m:58840},
+      {t:'11:04',p:58980,1:58801,m:58860},{t:'11:05',p:59010,1:58800,m:58870},
+      {t:'11:10',p:58980,v:58799,m:58880},{t:'11:20',p:58960,v:58798,m:58890},
+      {t:'11:30',p:58950,v:58797,m:58900},{t:'11:40',p:58940,v:58796,m:58900},
+      {t:'11:50',p:58930,1:58795,m:58895},{t:'12:00',p:58920,1:58794,m:58890},
+      {t:'12:15',p:58910,v:58792,m:58885},{t:'12:30',p:58900,v:58791,m:58880},
+      {t:'12:45',p:58900,v:58789,m:58875},{t:'13:00',p:58910,v:58788,m:58870},
+      {t:'13:15',p:58920,1:58787,m:58868},{t:'13:24',p:58930,1:58786,m:58865},
+      {t:'13:30',p:58910,v:58785,m:58860},{t:'13:45',p:58880,v:58784,m:58850},
+      {t:'14:00',p:58840,v:58783,m:58835},{t:'14:30',p:58760,v:58781,m:58800},
+      {t:'15:00',p:58640,1:58778,m:58750},{t:'15:25',p:58570,1:58777,m:58664},
+    ];
+    const trades = [
+      {t:'09:17',n58750,type:'sell',lbl:'存>∂ 58,750'},
+      {t:'09:24',p:58650,type:'buy', lbl:'倍>∂ 58,650'},
+      {t:'09:46',p:58830,type:'sell',lbl:'存>∂ 58,830'},
+      {t:'09:49',p:58650,type:'buy', lbl:'倍>∂ 58,650'},
+      {t:'10:35',p:58780,type:'sell',lbl:'存>∂ 58,780'�,
+      {t:'11:04',p:58980,type:'sell',lbl:'存>∂ 58,980'�,
+      {t:'13:24',p:58930,type:'loss',lbl:'倍>∂ 58,930'},
+    ];
+    const labels = rawData.map(d => d.t);
+    const prices = rawData.map(d => d.p);
+    const vwaps = rawData.map(d => d.v);
+    const ma5s = rawData.map(d => d.m);
+    const tradeDs = trades.map(tr => {
+      const data = rawData.map(d => d.t === tr.t ? tr.p : null);
+      return { label: tr.lbl, data, type:'scatter', pointStyle: tr.type==='sell'?'triangle':'rectRot', pointRadius: data.map(v => v !== null ? 10 : 0), pointHoverRadius: 13, backgroundColor: tr.type==='sell'?'#E24B4A':tr.type==='buy'?'#1D9E75':'#BA7517', borderColor:'#222', borderWidth:2, showLine:false, order:1 };
+    });
+    new Chart(document.getElementById('ch'), {
+      type:'line',
+      data: { labels, datasets: [
+        { label:'褋栖', data:prices, borderColor:'#888780', borderWidth:1.5, pointRadius:0, tension:0.3, fill:false, order:4 },
+        { label:'VWAP', data:vwaps, order:3, borderColor:'#e0e0e0', borderWidth:1.5, pointRadius:0, tension:0.3, fill:false },
+        { label:'5MA', data:ma5s, order:2, borderColor:'#FAC775', borderWidth:1.5, pointRadius:0, tension:0.3, fill:false },
+        ...tradeDs
+      ]},
+      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ autoSkip:true, maxTicksLimit:10, maxRotation:45 } }, y:{ min:58500, max:59100, ticks:{ callback: v => v.toLocaleString() } } } }
+    });
+  </script>
+</body>
+</html>
